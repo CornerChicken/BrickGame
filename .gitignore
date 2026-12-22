@@ -1,0 +1,8 @@
+# Place files are big binaries; the published game on Roblox is the source of truth for the map.
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+sourcemap.json
+Packages/
+ServerPackages/
