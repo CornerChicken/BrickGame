@@ -1,6 +1,4 @@
--- Config: every tunable number in the game lives here.
--- It's in ReplicatedStorage so the client can read it too (e.g. to show upgrade prices in the UI).
--- The server still makes every real decision; the client only uses this for display.
+-- Stores information about the game, like default player data and upgrade costs.
 
 local Config = {}
 
@@ -12,15 +10,15 @@ Config.AUTOSAVE_INTERVAL = 60 -- seconds
 -- You can add new keys at any time: DataService fills missing keys into old saves automatically.
 Config.DEFAULT_DATA = {
 	Cash = 0,
-	Bricks = 0, -- bricks currently carried (not sold yet)
-	TotalBricks = 0, -- lifetime stat: the "1 million" counter
+	Bricks = 0, -- bricks currently carried
+	TotalBricks = 0, -- lifetime stat
 	Upgrades = {
 		Power = 0,
 		Capacity = 0,
 	},
 }
 
--- Which top-level keys show on the player list (the leaderboard in the top right corner).
+-- What appears on leaderboard. Keys must exist in DEFAULT_DATA
 Config.LEADERSTATS = { "Cash", "TotalBricks" }
 
 -- Upgrades: cost = BaseCost * Growth ^ currentLevel
@@ -39,10 +37,15 @@ Config.Upgrades = {
 		BaseCost = 25,
 		Growth = 1.2,
 		ValueAt = function(level)
-			return 10 + level * 10
+			return 5 + level * 2 + level * level
 		end,
 	},
 }
+
+-- The Wall
+Config.WALL_HEIGHT = 10
+Config.WALL_WIDTH = 50
+Config.BRICK_SIZE = Vector3.new(4, 2, 2)
 
 function Config.GetUpgradeCost(upgradeName, currentLevel)
 	local def = Config.Upgrades[upgradeName]

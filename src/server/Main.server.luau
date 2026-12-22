@@ -4,9 +4,8 @@
 local Services = script.Parent.Services
 
 local DataService = require(Services.DataService)
+local WallService = require(Services.WallService)
 
 DataService.Start()
 
--- YOUR TURN (Milestone 1 in docs/PROGRESS.md):
--- local CollectService = require(Services.CollectService)
--- CollectService.Start()
+WallService.Start()

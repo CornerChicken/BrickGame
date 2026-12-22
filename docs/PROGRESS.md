@@ -3,10 +3,10 @@
 Tick items off as you go. Keep each milestone small and playable before moving on.
 
 ## M0: Setup
-- [ ] Install Git, Rokit, Rojo, and the Rojo Studio plugin (see README)
-- [ ] `rojo serve`, connect from Studio, and see "[Client] started" in Output
+- [x] Install Git, Rokit, Rojo, and the Rojo Studio plugin (see README)
+- [x] `rojo serve`, connect from Studio, and see "[Client] started" in Output
 - [ ] Enable Studio Access to API Services, play test, check that Cash shows on the player list
-- [ ] First commit and push to GitHub
+- [x] First commit and push to GitHub
 - [x] Pick the concept: Smash 1 Million Bricks
 
 ## M1: Core loop (you write this; DataService is your example)
