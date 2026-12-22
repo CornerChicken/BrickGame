@@ -109,6 +109,8 @@ local function load(player)
 	local data = reconcile(saved or {}, Config.DEFAULT_DATA)
 	profiles[player] = data
 	createLeaderstats(player, data)
+
+	player:SetAttribute("PullDistance", Config.Upgrades.Reach.ValueAt(data.Upgrades.Reach)) -- Set the player's pull distance based on their Reach upgrade
 end
 
 local function save(player)

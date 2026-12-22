@@ -12,9 +12,10 @@ Config.DEFAULT_DATA = {
 	Cash = 0,
 	Bricks = 0, -- bricks currently carried
 	TotalBricks = 0, -- lifetime stat
-	Upgrades = {
+	Upgrades = { -- Levels
 		Power = 0,
 		Capacity = 0,
+		Reach = 0,
 	},
 }
 
@@ -40,12 +41,23 @@ Config.Upgrades = {
 			return 5 + level * 2 + level * level
 		end,
 	},
+	Reach = {
+		DisplayName = "Longer Arms",
+		BaseCost = 15,
+		Growth = 1.18,
+		ValueAt = function(level)
+			return 3 + level * 1.5
+		end,
+	},
 }
 
 -- The Wall
 Config.WALL_HEIGHT = 10
 Config.WALL_WIDTH = 50
 Config.BRICK_SIZE = Vector3.new(4, 2, 2)
+
+-- Additional Stats
+Config.REACH_ROWS = 3
 
 function Config.GetUpgradeCost(upgradeName, currentLevel)
 	local def = Config.Upgrades[upgradeName]
