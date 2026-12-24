@@ -111,6 +111,7 @@ local function load(player)
 	createLeaderstats(player, data)
 
 	player:SetAttribute("PullDistance", Config.Upgrades.Reach.ValueAt(data.Upgrades.Reach)) -- Set the player's pull distance based on their Reach upgrade
+	player:SetAttribute("Power", Config.Upgrades.Power.ValueAt(data.Upgrades.Power)) -- Set player's power
 end
 
 local function save(player)

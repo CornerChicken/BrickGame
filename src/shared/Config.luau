@@ -55,6 +55,7 @@ Config.Upgrades = {
 Config.WALL_HEIGHT = 10
 Config.WALL_WIDTH = 50
 Config.BRICK_SIZE = Vector3.new(4, 2, 2)
+Config.BRICK_TOUGHNESS = 5
 
 -- Additional Stats
 Config.REACH_ROWS = 3
