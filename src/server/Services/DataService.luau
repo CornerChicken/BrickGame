@@ -112,6 +112,7 @@ local function load(player)
 
 	player:SetAttribute("PullDistance", Config.Upgrades.Reach.ValueAt(data.Upgrades.Reach)) -- Set the player's pull distance based on their Reach upgrade
 	player:SetAttribute("Power", Config.Upgrades.Power.ValueAt(data.Upgrades.Power)) -- Set player's power
+	player:SetAttribute("Capacity", Config.Upgrades.Capacity.ValueAt(data.Upgrades.Capacity)) -- Set player's capacity
 end
 
 local function save(player)

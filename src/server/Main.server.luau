@@ -9,3 +9,15 @@ local WallService = require(Services.WallService)
 DataService.Start()
 
 WallService.Start()
+
+-- Testing Purposes
+if game:GetService("RunService"):IsStudio() then
+    game:GetService("Players").PlayerAdded:Connect(function(player)
+        player.Chatted:Connect(function(msg)
+            if msg == "reset" then
+                DataService.Set(player, "Bricks", 0)
+                print("Bricks reset")
+            end
+        end)
+    end)
+end

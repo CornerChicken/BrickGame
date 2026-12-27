@@ -6,6 +6,7 @@ local player = game.Players.LocalPlayer
 local UserInputService = game:GetService("UserInputService")
 
 local wallFolder = workspace:WaitForChild("Wall")
+local pullBrick = ReplicatedStorage:WaitForChild("PullBrick")
 
 local raycastParams = RaycastParams.new()
 raycastParams.FilterType = Enum.RaycastFilterType.Include
@@ -61,11 +62,9 @@ barFill.Parent = barBackground
 local pulling = false
 local progress = 0
 local lastTarget = nil
-local power = player:GetAttribute("Power") or Config.Upgrades.Reach.ValueAt(0)
-local holdTime = Config.BRICK_TOUGHNESS / power
 
-UserInputService.InputBegan:Connect(function(input)
-    if input.KeyCode == Enum.KeyCode.E then
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if input.KeyCode == Enum.KeyCode.E and not gameProcessed then
         pulling = true
     end
 end)
@@ -76,6 +75,9 @@ UserInputService.InputEnded:Connect(function(input)
 end)
 
 RunService.RenderStepped:Connect(function(dt)
+    local power = player:GetAttribute("Power") or Config.Upgrades.Power.ValueAt(0)
+    local holdTime = Config.BRICK_TOUGHNESS / power
+
     if target ~= lastTarget then -- Make sure we reset progress for new target
         lastTarget = target
         progress = 0
@@ -88,6 +90,7 @@ RunService.RenderStepped:Connect(function(dt)
     if progress >= holdTime then
         print("Pulled")
         progress = 0
+        pullBrick:FireServer(target)
     end
     barFill.Size = UDim2.fromScale(progress/holdTime, 1)
 end)

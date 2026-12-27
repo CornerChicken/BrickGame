@@ -13,7 +13,7 @@ Tick items off as you go. Keep each milestone small and playable before moving o
 - [ ] `WallService`: build a small 10×10 wall of Parts from code (two nested `for` loops). Store each brick's row with `brick:SetAttribute("Row", y)`.
 - [ ] Client: crosshair + `workspace:Raycast` from the camera. While E is held on a brick, fill a progress bar; when it's full, fire a RemoteEvent `PullBrick(brick)`.
 - [ ] Server: validate (row ≤ ReachRows, within range, hold time passed since last pull), then add 1 to `Bricks` (up to Capacity) and destroy the brick.
-- [ ] While the bottom row is empty, tween the wall down one row and update every brick's Row.
+- [ ] When any row is empty, tween the bricks above it down one row and update their Row.
 - [ ] Sell pad: a Part with `.Touched`. Turn `Bricks` into `Cash`, then set `Bricks` to 0.
   - Hint: get the player with `Players:GetPlayerFromCharacter(hit.Parent)`, and add a short cooldown.
 - [ ] A simple ScreenGui showing Bricks / Capacity
